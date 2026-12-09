@@ -35,3 +35,15 @@
 
 /color-studio/reopen.js
   Cache-Control: no-cache, must-revalidate
+
+/showroom-tour/
+  Cache-Control: no-cache, must-revalidate
+
+/showroom-tour/panos/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/showroom-tour/stills/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/showroom-tour/gallery/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000

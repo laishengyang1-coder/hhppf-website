@@ -40,6 +40,23 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://hhppf.com/color-studio/?lang=en" />
     <xhtml:link rel="alternate" hreflang="zh" href="https://hhppf.com/color-studio/?lang=zh" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hhppf.com/color-studio/" />
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <!-- 3D Flagship Showroom Tour -->
+  <url>
+    <loc>https://hhppf.com/showroom-tour/?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hhppf.com/showroom-tour/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://hhppf.com/showroom-tour/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hhppf.com/showroom-tour/" />
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://hhppf.com/showroom-tour/?lang=zh</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hhppf.com/showroom-tour/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://hhppf.com/showroom-tour/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hhppf.com/showroom-tour/" />
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.85</priority>
   </url>
 </urlset>

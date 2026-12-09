@@ -4,60 +4,167 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <base href="/showroom-tour/">
-  <title>H&amp;H Virtual Showroom | 360° Tour</title>
-  <meta name="description" content="Explore the H&amp;H automotive film showroom design in 360°, from the storefront and installation bay to the customer lounge.">
-  <meta property="og:title" content="H&amp;H Virtual Showroom | 360° Tour">
-  <meta property="og:description" content="Explore the H&amp;H automotive film showroom design in 360°.">
-  <meta property="og:image" content="https://hhppf.com/showroom-tour/stills/storefront.jpg">
+  <title>H&amp;H 3D Flagship Showroom | 360° Store Experience</title>
+  <meta name="description" content="Step inside the H&amp;H standardized flagship automotive film store in interactive 360° — explore the cleanroom installation bay, customer color lounge, and storefront signage system.">
+  <link rel="canonical" href="https://hhppf.com/showroom-tour/">
+  <link rel="alternate" hreflang="en" href="https://hhppf.com/showroom-tour/?lang=en">
+  <link rel="alternate" hreflang="zh" href="https://hhppf.com/showroom-tour/?lang=zh">
+  <link rel="alternate" hreflang="x-default" href="https://hhppf.com/showroom-tour/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="H&amp;H 3D Flagship Showroom | 360° Store Tour">
+  <meta property="og:description" content="Interactive 360° walkthrough of H&amp;H's turnkey automotive film flagship store: storefront, double-bay cleanroom, and customer color lounge.">
+  <meta property="og:image" content="https://hhppf.com/showroom-tour/stills/bay.jpg">
   <meta property="og:url" content="https://hhppf.com/showroom-tour/">
-  <meta name="theme-color" content="#fafaf8">
+  <meta name="theme-color" content="#121211">
   <link rel="icon" href="hh-logo.png" type="image/png">
-  <link rel="stylesheet" href="vendor/pannellum.css">
-  <link rel="stylesheet" href="tour.css">
-  <script defer src="vendor/pannellum.js"></script>
-  <script defer src="tour.js"></script>
+  <link rel="preload" as="image" href="stills/bay.jpg">
+  <link rel="stylesheet" href="vendor/pannellum.css?v=20261209a">
+  <link rel="stylesheet" href="tour.css?v=20261209a">
+  <script defer src="vendor/pannellum.js?v=20261209a"></script>
+  <script defer src="tour.js?v=20261209a"></script>
 </head>
 <body>
   <div class="tour" id="tour">
-    <header class="topbar">
-      <a class="brand" href="https://hhppf.com/" aria-label="H&amp;H home">
-        <img src="hh-logo.png" alt="H&amp;H" width="70" height="34">
-      </a>
-      <h1>Virtual showroom</h1>
-      <a class="download" href="HH-Showroom-Views.zip" download aria-label="Download showroom photos" title="Download showroom photos">
-        <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v11m-4-4 4 4 4-4M4.5 15.5v4h15v-4"/></svg>
-        <span>Download photos</span>
-      </a>
-    </header>
-    <main class="stage" id="stage" aria-label="Showroom view">
-      <img id="still" class="still" src="stills/storefront.jpg" alt="The exterior of the H&amp;H automotive film showroom" fetchpriority="high">
-      <div id="panorama" class="panorama" hidden aria-label="360-degree showroom panorama. Use the arrow keys to look around and plus or minus to zoom."></div>
-      <div class="hud">
-        <p id="guide" class="guide" role="status">Choose a scene below</p>
-        <div class="tools" role="group" aria-label="View controls">
-          <button type="button" id="zoom-out" title="Zoom out" aria-label="Zoom out" hidden>
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg>
-          </button>
-          <button type="button" id="zoom-in" title="Zoom in" aria-label="Zoom in" hidden>
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></svg>
-          </button>
-          <button type="button" id="fullscreen" title="Enter full screen" aria-label="Enter full screen" aria-pressed="false" hidden>
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path id="full-icon" d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg>
-          </button>
+    <!-- Full-Bleed 3D Stage -->
+    <main class="stage" id="stage" aria-label="H&amp;H 3D Flagship Showroom">
+      <img id="still" class="still" src="stills/bay.jpg" alt="H&amp;H Cleanroom Installation Bay" fetchpriority="high">
+      <div class="stage-vignette" aria-hidden="true"></div>
+      <div id="panorama" class="panorama" aria-label="Interactive 360-degree showroom view"></div>
+
+      <!-- Progressive Loading Indicator -->
+      <div class="loader-pill" id="loader-pill" role="status" aria-live="polite">
+        <span class="loader-spinner" aria-hidden="true"></span>
+        <span id="loader-text">Loading 360° space…</span>
+      </div>
+
+      <!-- Floating Top Glass Navigation Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <a class="back-pill" id="back-link" href="/#identity" aria-label="Back to H&amp;H Official Website">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+            <span data-i18n="back">Website</span>
+          </a>
+          <div class="brand-title">
+            <img src="hh-logo.png" alt="H&amp;H" width="64" height="31">
+            <div class="brand-meta">
+              <h1 data-i18n="appTitle">3D Flagship Showroom</h1>
+              <span id="active-zone-subtitle" class="zone-subtitle">NO:0001 Standard Turnkey Store · Cleanroom Bay</span>
+            </div>
+          </div>
         </div>
+
+        <div class="topbar-right">
+          <button type="button" class="action-pill" id="open-gallery" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5L5 20"/></svg>
+            <span data-i18n="galleryBtn">Store Renders (9)</span>
+          </button>
+
+          <a class="action-pill action-pill-accent" id="apply-store-link" href="/#partner">
+            <span data-i18n="applyBtn">Apply for Store Kit</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </a>
+
+          <div class="lang-toggle" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="zh">中文</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Floating Hotspot Feature Inspector Card -->
+      <aside class="inspector-card" id="inspector-card" hidden aria-live="polite">
+        <button type="button" class="inspector-close" id="inspector-close" aria-label="Close detail card">&times;</button>
+        <span class="inspector-kicker" id="inspector-kicker">STORE STANDARD</span>
+        <h2 class="inspector-title" id="inspector-title">Cleanroom Double Wrapping Bay</h2>
+        <p class="inspector-desc" id="inspector-desc"></p>
+        <div class="inspector-specs" id="inspector-specs"></div>
+        <a class="inspector-cta" id="inspector-cta" href="/#partner" hidden>
+          <span id="inspector-cta-text">Learn More</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </a>
+      </aside>
+
+      <!-- Floating Bottom Dock: Zone Switcher + Camera Controls -->
+      <div class="bottom-hud">
+        <div class="hud-hint-row">
+          <p id="guide" class="guide-chip" role="status">Drag 360° to look around · Click orange beacons to inspect</p>
+          <div class="tools" role="group" aria-label="3D Camera Controls">
+            <button type="button" id="toggle-autorotate" class="tool-btn is-active" title="Toggle auto-orbit" aria-label="Toggle auto-orbit" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+            </button>
+            <button type="button" id="toggle-hotspots" class="tool-btn is-active" title="Toggle spatial hotspots" aria-label="Toggle spatial hotspots" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/></svg>
+            </button>
+            <button type="button" id="reset-view" class="tool-btn" title="Reset camera view" aria-label="Reset camera view">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
+            </button>
+            <button type="button" id="zoom-out" class="tool-btn" title="Zoom out" aria-label="Zoom out">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+            </button>
+            <button type="button" id="zoom-in" class="tool-btn" title="Zoom in" aria-label="Zoom in">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg>
+            </button>
+            <button type="button" id="fullscreen" class="tool-btn" title="Enter full screen" aria-label="Enter full screen" aria-pressed="false" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path id="full-icon" d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <nav class="scene-dock" aria-label="Showroom zones">
+          <a class="scene-card" data-id="storefront" href="?scene=storefront">
+            <img src="stills/storefront-thumb.jpg" alt="" width="112" height="64">
+            <div class="scene-card-copy">
+              <small data-i18n="zone01Tag">ZONE 01 · EXTERIOR</small>
+              <strong data-i18n="zone01Title">Storefront</strong>
+            </div>
+          </a>
+          <a class="scene-card" data-id="bay" href="?scene=bay" aria-current="true">
+            <img src="stills/bay-thumb.jpg" alt="" width="112" height="64">
+            <div class="scene-card-copy">
+              <small data-i18n="zone02Tag">ZONE 02 · CLEANROOM</small>
+              <strong data-i18n="zone02Title">Installation Bay</strong>
+            </div>
+          </a>
+          <a class="scene-card" data-id="lounge" href="?scene=lounge">
+            <img src="stills/lounge-thumb.jpg" alt="" width="112" height="64">
+            <div class="scene-card-copy">
+              <small data-i18n="zone03Tag">ZONE 03 · EXPERIENCE</small>
+              <strong data-i18n="zone03Title">Customer Lounge</strong>
+            </div>
+          </a>
+        </nav>
       </div>
     </main>
-    <nav class="scene-strip" aria-label="Showroom scenes">
-      <a class="scene" data-id="storefront" href="stills/storefront.jpg" aria-current="true">
-        <img src="stills/storefront-thumb.jpg" alt="" width="120" height="68"><span>Storefront</span>
-      </a>
-      <a class="scene" data-id="bay" href="stills/bay.jpg">
-        <img src="stills/bay-thumb.jpg" alt="" width="120" height="68"><span>Installation Bay</span>
-      </a>
-      <a class="scene" data-id="lounge" href="stills/lounge.jpg">
-        <img src="stills/lounge-thumb.jpg" alt="" width="120" height="68"><span>Customer Lounge</span>
-      </a>
-    </nav>
+
+    <!-- 9-View HD Architectural Blueprint Gallery Modal -->
+    <div class="gallery-modal" id="gallery-modal" hidden role="dialog" aria-modal="true" aria-labelledby="gallery-modal-title">
+      <div class="gallery-sheet">
+        <header class="gallery-header">
+          <div>
+            <p class="gallery-kicker" data-i18n="galleryKicker">TURNKEY STORE DESIGN KIT</p>
+            <h2 id="gallery-modal-title" data-i18n="galleryTitle">H&amp;H Flagship Store Blueprint Renders (9 Views)</h2>
+          </div>
+          <div class="gallery-header-actions">
+            <a class="download-zip-btn" href="HH-Showroom-Views.zip" download>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m-4-4 4 4 4-4M4.5 15.5v4h15v-4"/></svg>
+              <span data-i18n="downloadZip">Download HD Pack (ZIP · 10 MB)</span>
+            </a>
+            <button type="button" class="gallery-close" id="close-gallery" aria-label="Close gallery">&times;</button>
+          </div>
+        </header>
+
+        <div class="gallery-stage">
+          <figure class="gallery-featured">
+            <img id="gallery-featured-img" src="gallery/03-installation-bay.jpg" alt="H&amp;H Cleanroom Installation Bay">
+            <figcaption>
+              <strong id="gallery-featured-title">03 · Double-Bay Cleanroom Wrapping Area</strong>
+              <span id="gallery-featured-desc">Dust-free ceiling softbox array, recessed drainage grilles, and overhead multi-line boom system.</span>
+            </figcaption>
+          </figure>
+          <div class="gallery-thumbs" id="gallery-thumbs" role="listbox" aria-label="Select render view"></div>
+        </div>
+      </div>
+    </div>
   </div>
 </body>
 </html>

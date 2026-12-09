@@ -71,6 +71,7 @@
         ".color-system-heading",
         ".color-board",
         ".applications .split-heading",
+        ".showroom-portal-banner",
         ".partner-grid > div",
       ].join(","),
     );

@@ -1,0 +1,5 @@
+tools
+tools/**
+.git
+.github
+node_modules

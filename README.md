@@ -10,6 +10,7 @@ Official website for H&H Automotive Films brand.
 - `assets/` - Images and media files
 - `color-studio/` - Interactive film swatches and vehicle visualization in English and Simplified Chinese
 - [Color Studio handoff](docs/color-studio.md) - Range, localization, 3D assets, release and verification
+- `showroom-tour/` - Interactive 360° 3D flagship store showroom tour, spatial beacons, and 9-view store blueprint gallery (`?lang=en|zh&scene=bay|storefront|lounge`)
 - `warranty/` - H&H Warranty & Partner Points System V1 preview
 - `docs/warranty-system-design.md` - Cloudflare production implementation plan
 
