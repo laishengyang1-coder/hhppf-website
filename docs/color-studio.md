@@ -48,9 +48,13 @@ wrangler pages deploy . --project-name hhppf-website --branch main --commit-hash
 
 ### 2026-11-27 V8 同步与 H&H 展车牌
 
+业务提交 [7bd5f05](https://github.com/laishengyang1-coder/hhppf-website/commit/7bd5f05e3170096716743c64d48db161c0ae5484) 于 2026-11-27 发布到 H&H 官网。Cloudflare Pages 部署 ID 为 `0d9194b5-e6b4-4784-b65f-509537e92a84`。[发布快照](https://0d9194b5.hhppf-website.pages.dev/color-studio/?lang=zh)
+
 新增 14 色，沿用 H&H 已有英中命名与产品规格。同步新版扇形色卡、玻璃控件、三套照明，以及金属、珠光、变色和碳纤维的漆面表现。Model 3、Model Y 的前后牌照均使用 H&H 官网标志。桌面可下载 900 × 1200 选色单，手机可打开图片后长按保存。
 
 在本地生产构建检查了桌面英文和模拟手机中文的五视图切换、色谱搜索、拾取、PNG 生成与语言切换，分别从两款车的正面和背面检查了牌照。模拟模型请求失败后，验证了重试、返回原色卡以及旧俄语车型链接的英文回退。
+
+上线当天通过桌面和模拟手机验证了 117 色检索、双击拿起色卡、选色单生成和车型切换。正式域名逐一核对了 Model 3、Model Y 的四块 H&H 车牌，包括 Model Y 后牌的正后和斜后视图。主域和 www 域名的 32 项页面、资源和接口检查均通过。
 
 ### 2026-11-19 原版移植上线
 
